@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio Rulfiano: Pedro Páramo - Análisis e Inmersión</title>
+    <!-- Tailwind CSS para diseño moderno, minimalista y de alta fidelidad -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        arena: '#F5EFE6',
+                        tierra: '#E8DFD8',
+                        terracota: '#C55A43',
+                        oliva: '#4A533C',
+                        carbon: '#2D2D2D'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tab-izq { display: none; }
+        .tab-izq.activa { display: block; }
+        .escena-bloque { display: none; }
+        .escena-bloque.activa { display: block; }
+        .lienzo-text { display: none; }
+        .lienzo-text.activa { display: block; }
+    </style>
+</head>
+<body class="bg-arena text-carbon font-sans min-h-screen flex flex-col p-4 md:p-6 selection:bg-terracota selection:text-white">
+
+    <!-- CABECERA -->
+    <header class="w-full max-w-7xl mx-auto border-b border-oliva/20 pb-3 mb-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div>
+            <h1 class="text-xs uppercase tracking-widest text-oliva font-bold">Workspace Avanzado de Análisis Crítico</h1>
+            <p class="text-xl font-serif font-bold text-carbon">Estudio Inmersivo y Recepción Crítica: El Universo de Rulfo</p>
+        </div>
+        <div>
+            <span class="text-[10px] bg-terracota/10 text-terracota border border-terracota/20 px-2.5 py-1 rounded-md font-mono font-bold">Workspace Síncrono de Literatura</span>
+        </div>
+    </header>
+
+    <!-- CUERPO DE TRABAJO A DOS COLUMNAS -->
+    <div class="w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-6 items-stretch flex-grow">
+        
+        <!-- ================= COLUMNA IZQUIERDA: TEXTOS FUENTE Y BANCOS DE PREGUNTAS ================= -->
+        <aside class="w-full lg:w-5/12 bg-white/95 border border-oliva/10 rounded-2xl p-4 md:p-5 shadow-lg flex flex-col justify-between space-y-4">
+            <div class="space-y-3 flex-grow flex flex-col">
+                
+                <div class="border-b pb-2">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-terracota">📚 Fuentes de Lectura & Guías socráticas</h2>
+                    <p class="text-[11px] text-oliva">Navega entre la obra original, los ensayos de recepción crítica y los desafíos.</p>
+                </div>
+
+                <!-- Pestañas Superiores Izquierdas -->
+                <div class="flex flex-wrap gap-1 bg-tierra/40 p-1 rounded-lg text-[10px] font-bold">
+                    <button id="btnFragmento" onclick="cambiarFiltroIzquierdo('fragmento')" class="flex-grow text-center py-1.5 rounded-md bg-white text-terracota shadow-sm transition-all">📖 Pedro Páramo</button>
+                    <button id="btnAsombro" onclick="cambiarFiltroIzquierdo('asombro')" class="flex-grow text-center py-1.5 rounded-md text-oliva hover:bg-white/50 transition-all">📚 El Asombro (Ensayo)</button>
+                    <button id="btnDesafios" onclick="cambiarFiltroIzquierdo('desafios')" class="flex-grow text-center py-1.5 rounded-md text-oliva hover:bg-white/50 transition-all">🎯 Banco Preguntas</button>
+                </div>
+
+                <!-- CONTENEDOR DINÁMICO DE LECTURA/DINÁMICAS -->
+                <div class="bg-arena/20 border border-oliva/10 p-4 rounded-xl flex-grow overflow-y-auto max-h-[360px] lg:max-h-[440px]">
+                    
+                    <!-- BLOQUE 1: FRAGMENTO ORIGINAL INTEGRADO -->
+                    <div id="cont-fragmento" class="tab-izq activa space-y-3 text-justify font-serif text-xs leading-relaxed text-stone-800 pr-1">
+                        <p class="font-sans text-[10px] uppercase font-bold text-oliva tracking-wider border-b pb-1">Pedro Páramo (Inicio)</p>
+                        <p>VINE a Comala porque me dijeron que acá vivía mi padre, un tal Pedro Páramo. Mi madre me lo dijo. Y yo le prometí que vendría a verlo en cuanto ella muriera. Le apreté sus manos en señal de que lo haría, pues ella estaba por morirse y yo en un plan de prometerlo todo. "No dejes de ir a visitarlo -me recomendó. Se llama de este modo y de este otro. Estoy segura de que le dará gusto conocerte." Entonces no pude hacer otra cosa sino decirle que así lo haría, y de tanto decírselo se lo seguí diciendo aun después de que a mis manos les costó trabajo zafarse de sus manos muertas.</p>
+                        <p>Todavía antes me había dicho:<br>—No vayas a pedirle nada. Exígele lo nuestro. Lo que estuvo obligado a darme y nunca me dio... El olvido en que nos tuvo, mi hijo, cóbraselo caro.<br>—Así lo haré, madre.</p>
+                        <p>Pero no pensé cumplir mi promesa. Hasta que ahora pronto comencé a llenarme de sueños, a darle vuelo a las ilusiones. Y de este modo se me fue formando un mundo alrededor de la esperanza que era aquel señor llamado Pedro Páramo, el marido de mi madre. Por eso vine a Comala.</p>
+                        <p>Era ese tiempo de la canícula, cuando el aire de agosto sopla caliente, envenenado por el olor podrido de las saponarias.</p>
+                        <p>El camino subía y bajaba: "Sube o baja según se va o se viene. Para el que va, sube; para el que viene, baja."</p>
+                        <p>—¿Cómo dice usted que se llama el pueblo que se ve allá abajo?<br>—Comala, señor.<br>—¿Está seguro de que ya es Comala?<br>—Seguro, señor.<br>—¿Y por qué se ve esto tan triste?<br>—Son los tiempos, señor.</p>
+                        <p>Yo imaginaba ver aquello a través de los recuerdos de mi madre; de su nostalgia, entre retazos de suspiros. Siempre vivió ella suspirando por Comala, por el retorno; pero jamás volvió. Ahora yo vengo en su lugar. Traigo los ojos con que ella miró estas cosas, porque me dio sus ojos para ver: "Hay allí, pasando el puerto de Los Colimotes, la vista muy hermosa de una llanura verde, algo amarilla por el maíz maduro. Desde ese lugar se ve Comala, blanqueando la tierra, iluminándola durante la noche." Y su voz era secreta, casi apagada, como si hablara consigo misma... Mi madre.</p>
+                        <p>—¿Y a qué va usted a Comala, si se puede saber? —oí que me preguntaban.<br>—Voy a ver a mi padre —contesté.<br>—¡Ah! —dijo él.<br>Y volvimos al silencio.</p>
+                        <p>Caminábamos cuesta abajo, oyendo el trote rebotado de los burros. Los ojos reventados por el sopor del sueño, en la canícula de agosto.</p>
+                        <p>—Bonita fiesta le va a armar —volví a oír la voz del que iba allí a mi lado—. Se pondrá contento de ver a alguien después de tantos años que nadie viene por aquí.<br>Luego añadió:<br>—Sea usted quien sea, se alegrará de verlo.<br>En la reverberación del sol, la llanura parecía una laguna transparente, deshecha en vapores por donde se traslucía un horizonte gris. Y más allá, una línea de montañas. Y todavía más allá, la más remota lejanía.</p>
+                        <p>—¿Y qué trazas tiene su padre, si se puede saber?<br>—No lo conozco —le dije—. Sólo sé que se llama Pedro Páramo.<br>—¡Ah!, vaya.<br>—Sí, así me dijeron que se llamaba.<br>Oí otra vez el "¡ah!" del arriero.</p>
+                    </div>
+
+                    <!-- BLOQUE 2: ENSAYO DE RECEPCIÓN CRÍTICA -->
+                    <div id="cont-asombro" class="tab-izq space-y-3 text-justify font-serif text-xs leading-relaxed text-stone-800 pr-1">
+                        <p class="font-sans text-[10px] uppercase font-bold text-oliva tracking-wider border-b pb-1">Asombro por Juan Rulfo — Ensayo de Recepción Crítica</p>
+                        <p>El descubrimiento de Juan Rulfo —como el de Franz Kafka— será sin duda un capítulo esencial de mis memorias. Yo había llegado a México el mismo día en que Ernest Hemingway se dio el tiro de la muerte, el 2 de julio de 1961, y no sólo no había leído los libros de Juan Rulfo, sino que ni siquiera había oído hablar de él. Yo vivía en un apartamento sin ascensor de la calle Renán, en la colonia Anzures. Teníamos un colchón doble en el suelo del dormitorio grande, una cuna en el otro cuarto y una mesa de comer y escribir en el salón, con dos sillas únicas que servían para todo.</p>
+                        <p>Habíamos decidido quedarnos en esta ciudad que todavía conservaba un tamaño humano, con un aire diáfano y flores de colores delirantes en las avenidas, pero las autoridades de inmigración no parecían compartir nuestra dicha. La mitad de la vida se nos iba haciendo colas inmóviles, a veces bajo la lluvia, en los patios de penitencia de la Secretaría de Gobernación.</p>
+                        <p>Yo tenía 32 años, había hecho en Colombia una carrera periodística efímera; acababa de pasar tres años muy útiles y duros en París y ocho meses en Nueva York, y quería hacer guiones de cine en México. El mundo de los escritores mexicanos de aquella época era similar al de Colombia y me encontraba muy bien entre ellos. Seis años antes había publicado mi primera novela, La hojarasca, y tenía tres libros inéditos: El coronel no tiene quien le escriba, que apareció por esa época en Colombia; La mala hora, que fue publicada por la editorial Era, poco tiempo después a instancias de Vicente Rojo, y la colección de cuentos de Los funerales de la mamá grande. De modo que era yo un escritor con cinco libros clandestinos, pero mi problema no era ése, pues ni entonces ni nunca había escrito para ser famoso, sino para que mis amigos me quisieran más y eso creía haberlo conseguido.</p>
+                        <p>Mi problema grande de novelista era que después de aquellos libros me sentía metido en un callejón sin salida y estaba buscando por todos lados una brecha para escapar. Conocí bien a los autores buenos y malos que hubieran podido enseñarme el camino y, sin embargo, me sentía girando en círculos concéntricos, no me consideraba agotado; al contrario, sentía que aún me quedaban muchos libros pendientes pero no concebía un modo convincente y poético de escribirlos. En ésas estaba, cuando Álvaro Mutis subió a grandes zancadas los siete pisos de mi casa con un paquete de libros, separó del montón el más pequeño y corto, y me dijo muerto de risa: ”Lea esa vaina, carajo, para que aprenda”; era Pedro Páramo.</p>
+                        <p>Aquella noche no pude dormir mientras no terminé la segunda lectura; nunca, desde la noche tremenda en que leí “La metamorfosis” de Kafka, en una lúgubre pensión de estudiantes de Bogotá, casi 10 años atrás, había sufrido una conmoción semejante. Al día siguiente leí El llano en llamas y el asombro permaneció intacto; mucho después, en la antesala de un consultorio, encontré una revista médica con otra obra maestra desbalagada: La herencia de Matilde Arcángel; el resto de aquel año no pude leer a ningún otro autor, porque todos me parecían menores.</p>
+                        <p>No había acabado de escapar al deslumbramiento, cuando alguien le dijo a Carlos Velo que yo era capaz de recitar de memoria párrafos completos de Pedro Páramo. La verdad iba más lejos, podía recitar el libro completo al derecho y al revés sin una falla apreciable, y podía decir en qué página de mi edición se encontraba cada episodio, y no había un solo rasgo del carácter de un personaje que no conociera a fondo.</p>
+                        <p>Más tarde, Carlos Velo y Carlos Fuentes me invitaron a hacer con ellos una revisión crítica de la primera adaptación del Pedro Páramo para el cine. Había dos problemas esenciales: el primero, era el de los nombres. Por subjetivo que se crea, todo un nombre se parece en algún modo a quien lo lleva y eso es mucho más notable en la ficción que en la vida real. Juan Rulfo ha dicho, o se lo han hecho decir, que compone los nombres de sus personajes leyendo lápidas de tumbas en los cementerios de Jalisco; lo único que se puede decir a ciencia cierta es que no hay nombres propios más propios que los de la gente de sus libros; aún me parecía imposible y me sigue pareciendo, encontrar jamás un actor que se identificara sin ninguna duda con el nombre de su personaje.</p>
+                        <p>Lo malo de esos preciosos escrutinios es que las cerrazones de la poesía no son siempre las mismas de la razón. Los meses en que ocurren ciertos hechos son esenciales para el análisis de la obra de Juan Rulfo, y yo dudo de que él fuera consciente de eso. En el trabajo poético -y Pedro Páramo lo es, en su más alto grado- los autores suelen invocar los meses por compromisos distintos del rigor cronológico; más aún, en muchos casos se cambia el nombre del mes, del día y hasta del año, sólo por eludir una rima incómoda, oír una cacofonía, sin pensar que esos cambios pueden inducir a un crítico a una confusión terminante. Esto ocurre no sólo con los días y los meses, sino también con las flores; hay escritores que no se sirven de ellas por el prestigio puro de sus nombres, sin fijarse muy bien si se corresponden al lugar o a la estación, de modo que no es raro encontrar buenos libros donde florecen geranios en las playas y tulipanes en la nieve. En el Pedro Páramo donde es imposible establecer de un modo definitivo dónde está la línea de demarcación entre los muertos y los vivos, las precisiones son todavía más quiméricas, nadie puede saber en realidad cuánto duran los años de la muerte.</p>
+                        <p>He querido decir todo esto para terminar diciendo que el escrutinio a fondo de la obra de Juan Rulfo me dio por fin el camino que buscaba para continuar mis libros, y que por eso me era imposible escribir sobre él, sin que todo esto pareciera sobre mí mismo; ahora quiero decir, también, que he vuelto a releerlo completo para escribir estas breves nostalgias y que he vuelto a ser la víctima inocente del mismo asombro de la primera vez; no son más de 300 páginas, pero son casi tantas y creo que tan perdurables como las que conocemos de Sófocles.</p>
+                    </div>
+
+                    <!-- BLOQUE 3: BANCO DE PREGUNTAS INTERACTIVAS CON INTEGRACIÓN DE NUEVO LÉXICO -->
+                    <div id="cont-desafios" class="tab-izq space-y-4 text-xs">
+                        <div class="flex justify-between border-b pb-2 text-[10px] font-mono uppercase tracking-wider text-stone-500">
+                            <span>Filtros de Redirección Crítica:</span>
+                            <div class="space-x-1">
+                                <button onclick="activarEscenaTaller(1)" class="px-1.5 py-0.5 bg-stone-200 rounded font-bold hover:bg-stone-300">Entorno</button>
+                                <button onclick="activarEscenaTaller(2)" class="px-1.5 py-0.5 bg-stone-200 rounded font-bold hover:bg-stone-300">Narrador</button>
+                                <button onclick="activarEscenaTaller(3)" class="px-1.5 py-0.5 bg-stone-200 rounded font-bold hover:bg-stone-300">Lenguaje</button>
+                                <button onclick="activarEscenaTaller(4)" class="px-1.5 py-0.5 bg-stone-200 rounded font-bold hover:bg-stone-300">Recepción</button>
+                            </div>
+                        </div>
+
+                        <!-- Banco 1: La Atmósfera de la Canícula -->
+                        <div id="escenaTaller1" class="escena-bloque activa space-y-2">
+                            <span class="text-[10px] bg-terracota/10 text-terracota font-mono font-bold px-1.5 py-0.5 rounded">Eje Temático: Estética y Naturaleza</span>
+                            <p class="text-stone-600 italic bg-white p-2 rounded border border-stone-200">"Era ese tiempo de la canícula, cuando el aire de agosto sopla caliente, envenenado por el olor podrido de las saponarias."</p>
+                            <div class="bg-oliva/5 p-3 rounded-xl border border-oliva/20 space-y-3">
+                                <p class="font-bold text-oliva">💡 Preguntas Orientadoras:</p>
+                                <ul class="list-disc list-inside space-y-1.5 text-stone-800 leading-relaxed">
+                                    <li>¿De qué manera las palabras <em>"envenenado"</em> y <em>"podrido"</em> quiebran las ilusiones de la voz protagónica?</li>
+                                    <li>¿Cómo funciona el paisaje físico de la cuesta abajo como metáfora del descenso existencial?</li>
+                                </ul>
+                                <div class="mt-2 border-t pt-2 border-oliva/10">
+                                    <button onclick="toggleModelos('mod1')" class="w-full text-left font-bold text-terracota flex justify-between items-center text-[11px] uppercase tracking-wider">
+                                        📋 Modelos de Respuesta Avanzada
+                                        <span class="text-[9px] font-mono bg-white px-1.5 py-0.5 rounded border">Ver</span>
+                                    </button>
+                                    <div id="mod1" class="hidden mt-2 space-y-2 bg-white p-3 rounded-lg border text-[11px] text-stone-700 text-justify leading-relaxed">
+                                        <p><strong>Muestra 1:</strong> Los adjetivos de descomposición orgánica como "envenenado" y "podrido" asfixian de inmediato la "esperanza" e "ilusiones" con las que viaja el narrador. La naturaleza hostil actúa como un muro físico que advierte que el espacio de Comala es una geografía estéril, muerta y opuesta a la vitalidad del deseo humano.</p>
+                                        <p><strong>Muestra 2:</strong> El hecho de caminar "cuesta abajo" bajo la canícula dota al viaje físico de una dimensión mítica: es un descenso literal al Purgatorio. El paisaje se funde con la psicología del personaje, cuyo cuerpo experimenta el "sopor del sueño" y cuyos ojos son "reventados" por la luz reverberante.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Banco 2: La Mirada Heredada -->
+                        <div id="escenaTaller2" class="escena-bloque space-y-2">
+                            <span class="text-[10px] bg-terracota/10 text-terracota font-mono font-bold px-1.5 py-0.5 rounded">Eje Temático: Perspectiva y Voz</span>
+                            <p class="text-stone-600 italic bg-white p-2 rounded border border-stone-200">"Traigo los ojos con que ella miró estas cosas, porque me dio sus ojos para ver (...) Y su voz era secreta, casi apagada..."</p>
+                            <div class="bg-oliva/5 p-3 rounded-xl border border-oliva/20 space-y-3">
+                                <p class="font-bold text-oliva">💡 Preguntas Orientadoras:</p>
+                                <ul class="list-disc list-inside space-y-1.5 text-stone-800 leading-relaxed">
+                                    <li>Al mirar a través de los ojos de un personaje ausente, ¿cómo se distorsiona la fiabilidad de la crónica?</li>
+                                    <li>¿De qué manera esta superposición de miradas anticipa una dimensión temporal fragmentada?</li>
+                                </ul>
+                                <div class="mt-2 border-t pt-2 border-oliva/10">
+                                    <button onclick="toggleModelos('mod2')" class="w-full text-left font-bold text-terracota flex justify-between items-center text-[11px] uppercase tracking-wider">
+                                        📋 Modelos de Respuesta Avanzada
+                                        <span class="text-[9px] font-mono bg-white px-1.5 py-0.5 rounded border">Ver</span>
+                                    </button>
+                                    <div id="mod2" class="hidden mt-2 space-y-2 bg-white p-3 rounded-lg border text-[11px] text-stone-700 text-justify leading-relaxed">
+                                        <p><strong>Muestra 1:</strong> El narrador homodiegético pierde su autonomía perceptiva desde el umbral. Al viajar con ojos prestados ("me dio sus ojos para ver"), su testimonio no se construye desde la observación empírica, sino desde una herencia afectiva y fantasmal, fracturando la objetividad de su crónica.</p>
+                                        <p><strong>Muestra 2:</strong> Al superponer la Comala mítica de los suspiros de la madre con la Comala gris que transita el hijo, se dinamita la linealidad cronológica. El texto obliga a habitar dos tiempos paralelos de forma simultánea, anticipando la estructura fragmentaria de la novela.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Banco 3: El Laconismo y la Pausa -->
+                        <div id="escenaTaller3" class="escena-bloque space-y-2">
+                            <span class="text-[10px] bg-terracota/10 text-terracota font-mono font-bold px-1.5 py-0.5 rounded">Eje Temático: Estilo y Economía Verbal</span>
+                            <p class="text-stone-600 italic bg-white p-2 rounded border border-stone-200">"—¡Ah! —dijo él. Y volvimos al silencio."</p>
+                            <div class="bg-oliva/5 p-3 rounded-xl border border-oliva/20 space-y-3">
+                                <p class="font-bold text-oliva">💡 Preguntas Orientadoras:</p>
+                                <ul class="list-disc list-inside space-y-1.5 text-stone-800 leading-relaxed">
+                                    <li>¿Qué peso dramático aporta el retorno constante al silencio tras los breves diálogos?</li>
+                                    <li>¿Cómo se relaciona la brevedad de las réplicas con el concepto de economía del lenguaje?</li>
+                                </ul>
+                                <div class="mt-2 border-t pt-2 border-oliva/10">
+                                    <button onclick="toggleModelos('mod3')" class="w-full text-left font-bold text-terracota flex justify-between items-center text-[11px] uppercase tracking-wider">
+                                        📋 Modelos de Respuesta Avanzada
+                                        <span class="text-[9px] font-mono bg-white px-1.5 py-0.5 rounded border">Ver</span>
+                                    </button>
+                                    <div id="mod3" class="hidden mt-2 space-y-2 bg-white p-3 rounded-lg border text-[11px] text-stone-700 text-justify leading-relaxed">
+                                        <p><strong>Muestra 1:</strong> El silencio rulfiano no es ausencia de sonido, sino un elemento estructural con peso dramático propio. Funciona como un recordatorio constante del aislamiento y de la naturaleza muerta de Comala, cortando la comunicación humana de forma tajante.</p>
+                                        <p><strong>Muestra 2:</strong> El laconismo reproduce con exactitud el habla fragmentada de la región. El autor elimina la retórica accesoria demostrando que la contundencia radica en la supresión: las frases caen cortas, secas, imitando el ritmo resignado de quienes habitan el espacio.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Banco 4: La Brecha de Escape e Incorporación de Vocabulario -->
+                        <div id="escenaTaller4" class="escena-bloque space-y-2">
+                            <span class="text-[10px] bg-terracota/10 text-terracota font-mono font-bold px-1.5 py-0.5 rounded">Eje Temático: Recepción e Impacto Estético</span>
+                            <p class="text-stone-600 italic bg-white p-2 rounded border border-stone-200">"El escrutinio a fondo de la obra de Juan Rulfo me dio por fin el camino..."</p>
+                            
+                            <!-- Guía de Vocabulario Crítico Integrado -->
+                            <div class="bg-amber-50 p-2 rounded border border-amber-200 space-y-1 my-2">
+                                <span class="text-[9px] uppercase font-bold text-amber-800 block">📚 Vocabulario Crítico Recomendado:</span>
+                                <div class="grid grid-cols-2 gap-1 text-[10px] text-stone-700 font-mono">
+                                    <div>• <strong>Escrutinio:</strong> Examen minucioso.</div>
+                                    <div>• <strong>Cerrazones:</strong> Densidad / Poesía cerrada.</div>
+                                    <div>• <strong>Cacofonía:</strong> Disonancia / Mal sonido.</div>
+                                    <div>• <strong>Quiméricas:</strong> Ilusorias / Imposibles.</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-oliva/5 p-3 rounded-xl border border-oliva/20 space-y-3">
+                                <p class="font-bold text-oliva">💡 Preguntas Orientadoras basadas en el Ensayo:</p>
+                                <ul class="list-disc list-inside space-y-1.5 text-stone-800 leading-relaxed">
+                                    <li>¿Cómo un riguroso <strong>escrutinio</strong> analítico de la novela ayuda a desvelar que las leyes internas de la obra se imponen sobre la razón cartesiana?</li>
+                                    <li>¿Por qué se argumenta que el autor prefiere alterar la verdad fáctica (evitando una <strong>cacofonía</strong> incómoda) para defender las <strong>cerrazones</strong> de la poesía?</li>
+                                    <li>Si la barrera entre la vida y la muerte se desvanece, ¿por qué las precisiones temporales de los personajes resultan enteramente <strong>quiméricas</strong>?</li>
+                                </ul>
+                                <div class="mt-2 border-t pt-2 border-oliva/10">
+                                    <button onclick="toggleModelos('mod4')" class="w-full text-left font-bold text-terracota flex justify-between items-center text-[11px] uppercase tracking-wider">
+                                        📋 Modelos de Respuesta Avanzada
+                                        <span class="text-[9px] font-mono bg-white px-1.5 py-0.5 rounded border">Ver</span>
+                                    </button>
+                                    <div id="mod4" class="hidden mt-2 space-y-2 bg-white p-3 rounded-lg border text-[11px] text-stone-700 text-justify leading-relaxed">
+                                        <p><strong>Muestra 1 (Escrutinio & Cerrazones):</strong> Someter el texto a un riguroso <strong>escrutinio</strong> estructural revela que las aparentes inconsistencias lógicas de la obra son en realidad la fuerza de sus <strong>cerrazones</strong> poéticas. Rulfo no busca convencer a la razón del lector, sino arrastrarlo a una atmósfera clausurada e impenetrable donde las leyes de la realidad física se suspenden en favor de un espacio enteramente sagrado y mítico.</p>
+                                        <p><strong>Muestra 2 (Cacofonía):</strong> En el proceso de gestación literaria, la musicalidad y la armonía expresiva dominan la construcción de las frases. El autor prefiere alterar datos fácticos o cronológicos del calendario para evitar una rima molesta o una <strong>cacofonía</strong> ruidosa, lo que demuestra que la estética estilística y la verdad poética poseen una soberanía absoluta sobre la fría precisión literal.</p>
+                                        <p><strong>Muestra 3 (Quiméricas):</strong> Intentar trazar un mapa cronológico o temporal de los acontecimientos que ocurren en Comala resulta en tentativas del todo <strong>quiméricas</strong>. Dado que las voces que dialogan con el protagonista son ecos incorpóreos y murmullos flotantes del purgatorio, el concepto de tiempo lineal desaparece, forzando al lector a transitar una dimensión suspendida donde los años de la muerte carecen de medida racional.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL DE FEEDBACK AUTÓNOMO -->
+            <div class="p-4 bg-stone-100 rounded-xl border border-stone-300 space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="font-bold text-carbon text-[10px] uppercase tracking-wider">✨ Mentoría Analítica de Estilo</span>
+                    <button onclick="analizarLienzoValeria()" class="px-2.5 py-1 bg-terracota text-white text-[10px] font-bold rounded hover:bg-terracota/90 shadow shadow-sm transition-all">Procesar Texto ⚙️</button>
+                </div>
+                <div id="retroalimentacionBox" class="bg-white p-3 rounded border text-[11px] text-stone-500 italic min-h-[60px] flex items-center justify-center text-center">
+                    Selecciona un eje del Banco de Preguntas, redacta las aproximaciones analíticas en la pizarra de la derecha y presiona "Procesar Texto".
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= COLUMNA DERECHA: LIENZO DE ESCRITURA TRIPLE ================= -->
+        <main class="flex-grow w-full lg:w-7/12 bg-white/90 border border-oliva/10 rounded-2xl p-4 md:p-5 shadow-lg flex flex-col justify-between">
+            <div class="space-y-4 h-full flex flex-col">
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-2 gap-2">
+                    <div>
+                        <h2 class="text-xs font-bold uppercase tracking-wider text-carbon">✒️ Pizarra de Co-Escritura Inmersiva</h2>
+                        <p class="text-[11px] text-oliva">Lienzo libre para estructurar, refinar y comparar de manera síncrona hasta tres variantes textuales.</p>
+                    </div>
+                    
+                    <!-- Pestañas de Cambio de Lienzo -->
+                    <div class="flex gap-1 bg-stone-100 p-1 rounded-md border text-xs">
+                        <button id="btnLienzo1" onclick="cambiarLienzoTrabajo(1)" class="px-3 py-1 font-bold rounded bg-white text-terracota shadow-sm">Borrador 1</button>
+                        <button id="btnLienzo2" onclick="cambiarLienzoTrabajo(2)" class="px-3 py-1 font-bold rounded text-stone-500 hover:text-carbon">Borrador 2</button>
+                        <button id="btnLienzo3" onclick="cambiarLienzoTrabajo(3)" class="px-3 py-1 font-bold rounded text-stone-500 hover:text-carbon">Borrador 3</button>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN DE TEXTAREAS INDEPENDIENTES -->
+                <div class="flex-grow flex flex-col min-h-[320px]">
+                    <!-- Lienzo 1 -->
+                    <div id="cnt-lienzo1" class="lienzo-text activa flex-grow flex flex-col">
+                        <label class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1 block">Variación 1 / Análisis de la Atmósfera Sensorial y Recepción</label>
+                        <textarea id="valeriaArea1" placeholder="El escrutinio a fondo revela que el aire caliente y las cerrazones poéticas de la obra..." class="w-full flex-grow p-4 bg-arena/15 border border-oliva/20 rounded-xl font-serif text-sm focus:outline-none focus:ring-2 focus:ring-terracota/40 resize-none leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- Lienzo 2 -->
+                    <div id="cnt-lienzo2" class="lienzo-text flex-grow flex flex-col">
+                        <label class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1 block">Variación 2 / Reflexión sobre la Polifonía y las Miradas</label>
+                        <textarea id="valeriaArea2" placeholder="La superposición de la perspectiva materna sobre la mirada del protagonista genera..." class="w-full flex-grow p-4 bg-arena/15 border border-oliva/20 rounded-xl font-serif text-sm focus:outline-none focus:ring-2 focus:ring-terracota/40 resize-none leading-relaxed"></textarea>
+                    </div>
+
+                    <!-- Lienzo 3 -->
+                    <div id="cnt-lienzo3" class="lienzo-text flex-grow flex flex-col">
+                        <label class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1 block">Variación 3 / Estructura del Silencio y Laconismo</label>
+                        <textarea id="valeriaArea3" placeholder="Las elipsis en el diálogo y las réplicas mínimas del arriero demuestran..." class="w-full flex-grow p-4 bg-arena/15 border border-oliva/20 rounded-xl font-serif text-sm focus:outline-none focus:ring-2 focus:ring-terracota/40 resize-none leading-relaxed"></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- PANEL INFERIOR DE ACCIONES -->
+            <div class="mt-4 pt-3 border-t flex flex-wrap justify-between items-center gap-2">
+                <span id="contadorPalabrasRulfo" class="text-[10px] font-mono text-oliva uppercase tracking-wider font-bold">Palabras: 0</span>
+                <div class="flex gap-2">
+                    <button onclick="limpiarPizarraActual()" class="px-4 py-1.5 border border-stone-300 text-stone-600 rounded-lg text-xs hover:bg-stone-50 transition-colors">Limpiar Borrador</button>
+                    <button onclick="guardarLocalmenteValeria()" class="px-5 py-1.5 bg-oliva text-white font-medium rounded-lg text-xs hover:bg-oliva/90 shadow-sm transition-colors">Guardar Progreso 💾</button>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="w-full max-w-7xl mx-auto border-t border-oliva/20 pt-4 mt-6 text-center">
+        <p class="text-[10px] text-oliva/50 font-mono tracking-wider">Pedro Páramo Interactive Workspace — Enfoque Pedagógico Cognitivo-Funcional</p>
+    </footer>
+
+    <!-- LÓGICA DE CONTROL INTERACTIVO DE LA APP -->
+    <script>
+        let lienzoActivo = 1;
+
+        // Cambiar pestañas principales del bloque izquierdo
+        function cambiarFiltroIzquierdo(tabId) {
+            document.querySelectorAll('.tab-izq').forEach(c => c.classList.remove('activa'));
+            document.getElementById('cont-' + tabId).classList.add('activa');
+
+            const btnFrag = document.getElementById('btnFragmento');
+            const btnAsom = document.getElementById('btnAsombro');
+            const btnDesa = document.getElementById('btnDesafios');
+
+            // Resetear clases pasivas
+            [btnFrag, btnAsom, btnDesa].forEach(b => {
+                if(b) b.className = "flex-grow text-center py-1.5 rounded-md text-oliva hover:bg-white/50 transition-all text-[10px] font-bold";
+            });
+
+            // Asignar clase activa
+            const activeMap = { 'fragmento': btnFrag, 'asombro': btnAsom, 'desafios': btnDesa };
+            if(activeMap[tabId]) {
+                activeMap[tabId].className = "flex-grow text-center py-1.5 rounded-md bg-white text-terracota shadow-sm transition-all text-[10px] font-bold";
+            }
+        }
+
+        // Alternar sub-estaciones dentro de Desafíos
+        function activarEscenaTaller(id) {
+            document.querySelectorAll('.escena-bloque').forEach(b => b.classList.remove('activa'));
+            document.getElementById('escenaTaller' + id).classList.add('activa');
+        }
+
+        // Alternar sub-paneles de modelos desplegables
+        function toggleModelos(modId) {
+            const block = document.getElementById(modId);
+            block.classList.toggle('hidden');
+        }
+
+        // Alternar lienzos de redacción de la derecha
+        function cambiarLienzoTrabajo(idLienzo) {
+            lienzoActivo = idLienzo;
+            document.querySelectorAll('.lienzo-text').forEach(l => l.classList.remove('activa'));
+            document.getElementById('cnt-lienzo' + idLienzo).classList.add('activa');
+
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById('btnLienzo' + i);
+                if(i === idLienzo) {
+                    btn.className = "px-3 py-1 font-bold rounded bg-white text-terracota shadow-sm";
+                } else {
+                    btn.className = "px-3 py-1 font-bold rounded text-stone-500 hover:text-carbon";
+                }
+            }
+            actualizarContadorRulfo();
+            document.getElementById('retroalimentacionBox').className = "bg-white p-3 rounded border text-[11px] text-stone-500 italic min-h-[60px] flex items-center justify-center text-center";
+            document.getElementById('retroalimentacionBox').textContent = "Pizarra de escritura cambiada. Lista para evaluar el Borrador " + idLienzo + ".";
+        }
+
+        // Contador numérico de palabras por borrador
+        function actualizarContadorRulfo() {
+            const textarea = document.getElementById('valeriaArea' + lienzoActivo);
+            if (!textarea) return;
+            const texto = textarea.value.trim();
+            const palabras = texto === "" ? 0 : texto.split(/\s+/).length;
+            document.getElementById('contadorPalabrasRulfo').textContent = "Palabras: " + palabras;
+        }
+
+        for (let i = 1; i <= 3; i++) {
+            const textarea = document.getElementById('valeriaArea' + i);
+            if (textarea) textarea.addEventListener('input', actualizarContadorRulfo);
+        }
+
+        function limpiarPizarraActual() {
+            if(confirm("¿Deseas vaciar por completo el contenido de esta pestaña de trabajo?")) {
+                document.getElementById('valeriaArea' + lienzoActivo).value = "";
+                actualizarContadorRulfo();
+            }
+        }
+
+        // Almacenamiento local persistente
+        function guardarLocalmenteValeria() {
+            localStorage.setItem('paramo_src1', document.getElementById('valeriaArea1').value);
+            localStorage.setItem('paramo_src2', document.getElementById('valeriaArea2').value);
+            localStorage.setItem('paramo_src3', document.getElementById('valeriaArea3').value);
+            alert("El progreso de las variaciones textuales se ha guardado con éxito en el navegador.");
+        }
+
+        window.onload = function() {
+            if(localStorage.getItem('paramo_src1')) document.getElementById('valeriaArea1').value = localStorage.getItem('paramo_src1');
+            if(localStorage.getItem('paramo_src2')) document.getElementById('valeriaArea2').value = localStorage.getItem('paramo_src2');
+            if(localStorage.getItem('paramo_src3')) document.getElementById('valeriaArea3').value = localStorage.getItem('paramo_src3');
+            actualizarContadorRulfo();
+        }
+
+        // ================= MOTOR EVALUADOR DE REDACCIÓN ORGÁNICA =================
+        function analizarLienzoValeria() {
+            const texto = document.getElementById('valeriaArea' + lienzoActivo).value.trim().toLowerCase();
+            const box = document.getElementById('retroalimentacionBox');
+
+            if(texto === "") {
+                box.className = "bg-rose-50 p-3 rounded border border-rose-200 text-[11px] text-rose-700 font-medium text-center";
+                box.textContent = "El lienzo de escritura está en blanco. Redacta una aproximación crítica sobre el eje seleccionado antes de procesar.";
+                return;
+            }
+
+            const palabras = texto.split(/\s+/).length;
+            const puntos = (texto.match(/\./g) || []).length;
+            const ratioFrase = puntos > 0 ? (palabras / puntos) : palabras;
+
+            // Lexicón específico extraído de las fuentes integradas en la app (Incluyendo los términos recién añadidos)
+            const vocabularioOriginal = [
+                'comala', 'pedro', 'páramo', 'canícula', 'agosto', 'caliente', 'saponarias', 
+                'camino', 'sube', 'baja', 'triste', 'nostalgia', 'suspiros', 'ojos', 'arriero', 
+                'silencio', 'burros', 'llanura', 'horizonte', 'lejía', 'promesa', 'madre', 
+                'brecha', 'escape', 'callejón', 'nombres', 'tumbas', 'quiméricas', 'asombro', 
+                'poesía', 'escrutinio', 'cerrazones', 'cacofonía'
+            ];
+            let coincidencias = 0;
+            vocabularioOriginal.forEach(w => { if(texto.includes(w)) coincidencias++; });
+
+            let analisis = "";
+            let colorClase = "";
+
+            if(palabras < 25) {
+                analisis = "📋 <strong>Borrador en desarrollo (" + palabras + " palabras):</strong> Buen punto de partida de la aproximación crítica. Intenta expandir el argumento integrando de forma directa las palabras clave de los fragmentos literarios.";
+                colorClase = "bg-amber-50 text-amber-800 border-amber-200";
+            } else {
+                analisis = "🔍 <strong>Diagnóstico de Escritura (Borrador " + lienzoActivo + "):</strong> Se registran " + palabras + " palabras analizadas. ";
+                
+                if (coincidencias >= 3) {
+                    analisis += "¡Excelente aproximación analítica! Se evidencia la incorporación precisa de los elementos semánticos o meta-críticos de la obra (canícula, escrutinio, cerrazones, cacofonía o quiméricas). ";
+                } else {
+                    analisis += "Revisión de contenido: Se aconseja robustecer la respuesta anclando el texto a los términos explícitos de la obra, usando el nuevo vocabulario crítico propuesto en el banco de preguntas. ";
+                }
+
+                if (ratioFrase < 15 && puntos >= 2) {
+                    analisis += "Estilo: Ritmo impecable. El texto emula con éxito el laconismo y la economía del lenguaje rulfiano mediante oraciones cortas e impactantes.";
+                    colorClase = "bg-emerald-50 text-emerald-800 border-emerald-200";
+                } else {
+                    analisis += "Estilo: Estructura sintáctica con tendencia a la extensión. Se sugiere fragmentar las ideas aplicando la técnica de puntos seguidos para reflejar la aridez dramática de la poética estudiada.";
+                    colorClase = "bg-blue-50 text-blue-800 border-blue-200";
+                }
+            }
+
+            box.className = "p-3 rounded border text-[11px] leading-relaxed text-justify " + colorClase;
+            box.innerHTML = analisis;
+        }
+    </script>
+</body>
+</html>
